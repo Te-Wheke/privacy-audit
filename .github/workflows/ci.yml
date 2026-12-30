@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax + shellcheck
+        run: |
+          bash -n privacy-audit.sh
+          shellcheck -S warning privacy-audit.sh || true
+      - name: Fixture tests
+        run: bash tests/run-tests.sh
+      - name: No network calls in the script
+        run: |
+          if grep -nE '\b(curl|wget|nc|ncat|socat)\b' privacy-audit.sh; then
+            echo "Network tool referenced in audit script" && exit 1
+          fi
