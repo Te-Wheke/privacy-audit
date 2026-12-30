@@ -34,7 +34,7 @@ open(os.path.join(home, "models", "distutils-precedence.pth"), "w").write("impor
 open(os.path.join(home, ".ollama/models/manifests/example/model.gguf"), "w").write('{"schemaVersion": 2}')
 PYEOF
 
-"$SCRIPT" > "$TMP/report.txt" 2>&1 || true
+bash "$SCRIPT" > "$TMP/report.txt" 2>&1 || true
 check "dangerous pickle flagged" "PICKLE MODEL WITH DANGEROUS IMPORTS.*evil.pkl" 1
 check "mislabelled gguf flagged" "fake.gguf claims .gguf" 1
 check "benign gguf ok" "GGUF (data-only format).*ok.gguf" 1
